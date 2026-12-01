@@ -99,12 +99,11 @@ func loadConfig(fn string) (Config, error) {
 
 func main() {
 	cf := flag.String("cfg", "config.json", "config file")
-	debug := flag.Bool("debug", false, "enable debug logging")
-	flag.Parse()
-
-	if *debug {
+	flag.BoolFunc("debug", "enable debug logging", func(s string) error {
 		slog.SetDefault(slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelDebug})))
-	}
+		return nil
+	})
+	flag.Parse()
 
 	slog.Debug("loading config", "file", *cf)
 	cfg, err := loadConfig(*cf)
